@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "finsight": {
+      "type": "stdio",
+      "command": "/home/nilesh/miniconda3/envs/finsight/bin/python",
+      "args": [
+        "${workspaceFolder}/mcp_server/server.py"
+      ]
+    }
+  }
+}

@@ -1,3 +1,9 @@
 duckdb
 pypdf
 langchain_text_splitters
+chromadb
+sentence-transformers
+fastmcp 
+sqlglot 
+google-adk
+python-dotenv
