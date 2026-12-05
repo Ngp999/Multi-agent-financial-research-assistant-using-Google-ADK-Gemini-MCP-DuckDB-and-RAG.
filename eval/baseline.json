@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sql_01",
+    "question": "What was NVIDIA's revenue in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_02",
+    "question": "Which company had the highest net income in 2025?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_03",
+    "question": "Show Apple's R&D expense by fiscal year.",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_04",
+    "question": "What was Microsoft's total assets in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_05",
+    "question": "Which companies have no gross profit reported?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_06",
+    "question": "Which company had the highest revenue in 2026?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "sql_07",
+    "question": "What was Amazon's R&D spend?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_01",
+    "question": "What risks does Nvidia list about export controls?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_02",
+    "question": "How does Apple describe its foreign currency risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_03",
+    "question": "What does Microsoft say about AI regulation or AI risks?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_04",
+    "question": "What drives Amazon's revenue growth according to its filing?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_05",
+    "question": "What does Google say about competition?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_06",
+    "question": "What is Tesla's biggest risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "docs_07",
+    "question": "Why did Nvidia's revenue grow?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "mixed_01",
+    "question": "How did Nvidia's revenue change over the years, and what does its filing say drove it?",
+    "expected_route": "both",
+    "expected_answer": "",
+    "expected_source": ""
+  },
+  {
+    "id": "mixed_02",
+    "question": "Compare Apple's R&D spend trend with what its 10-K says about R&D investment.",
+    "expected_route": "both",
+    "expected_answer": "",
+    "expected_source": ""
+  }
+]

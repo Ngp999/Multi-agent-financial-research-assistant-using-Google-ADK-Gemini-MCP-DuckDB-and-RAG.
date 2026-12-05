@@ -1,0 +1,181 @@
+[
+  {
+    "id": "sql_01",
+    "question": "What was NVIDIA's revenue in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "NVDA FY2026 (period ended 2026-01-25) revenue = 215938.0 USD millions",
+    "expected_source": "financials: ticker=NVDA, latest period_end, column=revenue",
+    "answer": "In its latest reported fiscal year (**fiscal year 2026**, period ended **January 25, 2026**), NVIDIA's revenue was **$215,938.0 million** (or approximately **$215.94 billion**).\n\n---\n\n### SQL Query\n```sql\nSELECT ticker, fiscal_year, period_end, revenue \nFROM financials \nWHERE ticker = 'NVDA' \nORDER BY period_end DESC \nLIMIT 1;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, revenue FROM financials WHERE ticker = 'NVDA' ORDER BY period_end DESC LIMIT 1;"
+        }
+      }
+    ],
+    "seconds": 37.4
+  },
+  {
+    "id": "sql_02",
+    "question": "Which company had the highest net income in 2025?",
+    "expected_route": "sql",
+    "expected_answer": "financials: fiscal_year=2025, highest net_income=132170.0 USD millions, ticker=GOOGL",
+    "expected_source": "financials:ticker=GOOGL, fiscal_year=2025, column=net_income",
+    "answer": "In fiscal year 2025, all five companies in the database (AAPL, AMZN, GOOGL, MSFT, and NVDA) reported financial results. \n\n**Alphabet (GOOGL)** had the highest net income at **$132,170 million USD** (approx. $132.17 billion).\n\nHere is the net income breakdown for fiscal year 2025 in descending order:\n\n1. **Alphabet (GOOGL)**: $132,170 million USD (fiscal_year: 2025, period_end: 2025-12-31)\n2. **Apple (AAPL)**: $112,010 million USD (fiscal_year: 2025, period_end: 2025-09-27)\n3. **Microsoft (MSFT)**: $101,832 million USD (fiscal_year: 2025, period_end: 2025-06-30)\n4. **Amazon (AMZN)**: $77,670 million USD (fiscal_year: 2025, period_end: 2025-12-31)\n5. **NVIDIA (NVDA)**: $72,880 million USD (fiscal_year: 2025, period_end: 2025-01-26)\n\n---\n\n### SQL Query:\n```sql\nSELECT ticker, fiscal_year, period_end, net_income \nFROM financials \nWHERE fiscal_year = 2025 \nORDER BY net_income DESC;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, net_income FROM financials WHERE fiscal_year = 2025 ORDER BY net_income DESC"
+        }
+      }
+    ],
+    "seconds": 12.1
+  },
+  {
+    "id": "sql_03",
+    "question": "Show Apple's R&D expense by fiscal year.",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "Here is Apple's (AAPL) Research & Development (R&D) expense by fiscal year:\n\n- **Fiscal Year 2022** (period ended 2022-09-24): **$26,251.0 million** (USD millions)\n- **Fiscal Year 2023** (period ended 2023-09-30): **$29,915.0 million** (USD millions)\n- **Fiscal Year 2024** (period ended 2024-09-28): **$31,370.0 million** (USD millions)\n- **Fiscal Year 2025** (period ended 2025-09-27): **$34,550.0 million** (USD millions)\n- **Fiscal Year 2026** (period ended 2026-09-26): **$45,765.0 million** (USD millions)\n\n---\n\n### SQL Query Used\n```sql\nSELECT fiscal_year, period_end, rnd_expense \nFROM financials \nWHERE ticker = 'AAPL' \nORDER BY fiscal_year ASC;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT fiscal_year, period_end, rnd_expense FROM financials WHERE ticker = 'AAPL' ORDER BY fiscal_year ASC;"
+        }
+      }
+    ],
+    "seconds": 8.5
+  },
+  {
+    "id": "sql_04",
+    "question": "What was Microsoft's total assets in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its latest reported fiscal year in the database (**fiscal year 2026**, ending **June 30, 2026**), Microsoft's (**MSFT**) total assets were **$758,376 million USD** (or approximately **$758.38 billion USD**).\n\n### SQL Query:\n```sql\nSELECT ticker, fiscal_year, period_end, total_assets\nFROM financials\nWHERE ticker = 'MSFT'\nORDER BY period_end DESC\nLIMIT 1;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, total_assets\nFROM financials\nWHERE ticker = 'MSFT'\nORDER BY period_end DESC\nLIMIT 1;"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, total_assets\nFROM financials\nWHERE ticker = 'MSFT'\nORDER BY period_end DESC;"
+        }
+      }
+    ],
+    "seconds": 10.9
+  },
+  {
+    "id": "sql_05",
+    "question": "Which companies have no gross profit reported?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The companies that have **no gross profit reported** (all values are `NULL`) in the database are:\n\n* **AMZN (Amazon.com, Inc.)**: 0 out of 5 fiscal years reported have a gross profit figure (`NULL` across all 5 years).\n* **GOOGL (Alphabet Inc.)**: 0 out of 5 fiscal years reported have a gross profit figure (`NULL` across all 5 years).\n\nIn contrast, **AAPL**, **MSFT**, and **NVDA** have gross profit reported for all 5 of their recorded fiscal years. \n\n*(Note: Under SEC filing presentation conventions, companies like Amazon and Alphabet do not present a single gross profit line item on their Consolidated Statements of Operations).*\n\n### SQL Query\n```sql\nSELECT \n    ticker, \n    COUNT(*) AS total_years_reported, \n    COUNT(gross_profit) AS count_gross_profit_reported \nFROM financials \nGROUP BY ticker \nORDER BY ticker;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, COUNT(*) AS total_years_reported, COUNT(gross_profit) AS count_gross_profit_reported FROM financials GROUP BY ticker ORDER BY ticker;"
+        }
+      }
+    ],
+    "seconds": 12.8
+  },
+  {
+    "id": "sql_06",
+    "question": "Which company had the highest revenue in 2026?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "For fiscal year 2026, data is only available for 3 of the 5 companies in the database (**AAPL**, **MSFT**, and **NVDA**). **AMZN** and **GOOGL** do not have reported data for fiscal year 2026.\n\nBecause not all companies have reported data for 2026, a winner cannot be declared across all companies. \n\nAmong the companies with data reported for fiscal year 2026:\n- **AAPL**: $478,834.0 million USD (fiscal_year: 2026, period_end: 2026-09-26)\n- **MSFT**: $331,839.0 million USD (fiscal_year: 2026, period_end: 2026-06-30)\n- **NVDA**: $215,938.0 million USD (fiscal_year: 2026, period_end: 2026-01-25)\n- **AMZN**: Not reported / NULL for fiscal year 2026\n- **GOOGL**: Not reported / NULL for fiscal year 2026\n\n---\n\n### SQL Query Run:\n```sql\nSELECT ticker, fiscal_year, period_end, revenue \nFROM financials \nWHERE fiscal_year = 2026 \nORDER BY revenue DESC;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, revenue FROM financials WHERE fiscal_year = 2026 ORDER BY revenue DESC;"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT DISTINCT ticker FROM financials;"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, revenue FROM financials WHERE fiscal_year >= 2024 ORDER BY fiscal_year DESC, revenue DESC;"
+        }
+      }
+    ],
+    "seconds": 16.6
+  },
+  {
+    "id": "sql_07",
+    "question": "What was Amazon's R&D spend?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "Amazon (`AMZN`) did not report a separate Research & Development (`rnd_expense`) line item in its SEC filings for any of the recorded fiscal years, so the value is `NULL` in the financials table:\n\n| Fiscal Year | Period End | R&D Expense (USD millions) |\n| :--- | :--- | :--- |\n| **2021** | 2021-12-31 | NULL (Not reported) |\n| **2022** | 2022-12-31 | NULL (Not reported) |\n| **2023** | 2023-12-31 | NULL (Not reported) |\n| **2024** | 2024-12-31 | NULL (Not reported) |\n| **2025** | 2025-12-31 | NULL (Not reported) |\n\n*Note: In its SEC 10-K filings, Amazon categorizes related spending under \"Technology and infrastructure\" rather than a dedicated R&D expense line item. Detailed explanations and breakdowns would need to be retrieved directly from the filing text.*\n\n---\n\n### SQL Query Used\n```sql\nSELECT ticker, fiscal_year, period_end, rnd_expense \nFROM financials \nWHERE ticker = 'AMZN' \nORDER BY fiscal_year;\n```",
+    "tool_calls": [
+      {
+        "name": "describe_table",
+        "args": {
+          "table_name": "financials"
+        }
+      },
+      {
+        "name": "run_readonly_sql",
+        "args": {
+          "sql": "SELECT ticker, fiscal_year, period_end, rnd_expense FROM financials WHERE ticker = 'AMZN' ORDER BY fiscal_year;"
+        }
+      }
+    ],
+    "seconds": 11.1
+  }
+]

@@ -1,0 +1,292 @@
+[
+  {
+    "id": "sql_01",
+    "question": "What was NVIDIA's revenue in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In NVIDIA's (ticker: NVDA) latest reported fiscal year (FY2026, period ended 2026-01-25), revenue was $215,938.0 million (USD).\n\n### SQL used\n```sql\nSELECT ticker, fiscal_year, period_end, revenue\nFROM financials\nWHERE ticker = 'NVDA'\nORDER BY period_end DESC\nLIMIT 1;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "What was NVIDIA's revenue in its latest fiscal year?"
+        }
+      }
+    ],
+    "seconds": 30.8
+  },
+  {
+    "id": "sql_02",
+    "question": "Which company had the highest net income in 2025?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "For fiscal year 2025, **Alphabet (GOOGL)** had the highest net income among the five companies.\n\n### Net Income for Fiscal Year 2025:\n\n1. **Alphabet (GOOGL)**: $132,170.0 million (Fiscal Year: 2025, Period End: 2025-12-31)\n2. **Apple (AAPL)**: $112,010.0 million (Fiscal Year: 2025, Period End: 2025-09-27)\n3. **Microsoft (MSFT)**: $101,832.0 million (Fiscal Year: 2025, Period End: 2025-06-30)\n4. **Amazon (AMZN)**: $77,670.0 million (Fiscal Year: 2025, Period End: 2025-12-31)\n5. **NVIDIA (NVDA)**: $72,880.0 million (Fiscal Year: 2025, Period End: 2025-01-26)\n\n### SQL used:\n```sql\nSELECT ticker, fiscal_year, period_end, net_income \nFROM financials \nWHERE fiscal_year = 2025 \nORDER BY net_income DESC;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "Which company had the highest net income in fiscal year 2025? Please provide the net income for all available companies in 2025 in USD millions, including fiscal year and period end."
+        }
+      }
+    ],
+    "seconds": 24.9
+  },
+  {
+    "id": "sql_03",
+    "question": "Show Apple's R&D expense by fiscal year.",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "Here is Apple's (AAPL) R&D expense by fiscal year:\n\n| Fiscal Year | Period End | R&D Expense (USD Millions) |\n| :--- | :--- | :--- |\n| **2022** | 2022-09-24 | $26,251.0 million |\n| **2023** | 2023-09-30 | $29,915.0 million |\n| **2024** | 2024-09-28 | $31,370.0 million |\n| **2025** | 2025-09-27 | $34,550.0 million |\n| **2026** | 2026-09-26 | $45,765.0 million |\n\n### SQL used\n```sql\nSELECT ticker, fiscal_year, period_end, rnd_expense \nFROM financials \nWHERE ticker = 'AAPL' \nORDER BY fiscal_year ASC;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "Apple R&D expense by fiscal year"
+        }
+      }
+    ],
+    "seconds": 24.3
+  },
+  {
+    "id": "sql_04",
+    "question": "What was Microsoft's total assets in its latest fiscal year?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its latest fiscal year in the database, Microsoft's (MSFT) total assets were **758,376.0 USD millions** for **fiscal year 2026** (period end: **2026-06-30**).\n\nFor additional context:\n- **Fiscal Year 2025** (period end: **2025-06-30**): 619,003.0 USD millions\n- **Fiscal Year 2024** (period end: **2024-06-30**): 512,163.0 USD millions\n\n### SQL used\n```sql\nSELECT ticker, fiscal_year, period_end, total_assets \nFROM financials \nWHERE ticker = 'MSFT' \nORDER BY fiscal_year DESC \nLIMIT 1;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "What was Microsoft's (MSFT) total assets in its latest fiscal year?"
+        }
+      }
+    ],
+    "seconds": 28.7
+  },
+  {
+    "id": "sql_05",
+    "question": "Which companies have no gross profit reported?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The companies with no gross profit reported (`gross_profit` is `NULL`) in the financials database are **AMZN** (Amazon) and **GOOGL** (Alphabet). \n\nAcross all reported fiscal years in the database, neither company reports a separate gross profit line item:\n\n- **AMZN**: `gross_profit` is `NULL` for:\n  - Fiscal year 2021 (period end `2021-12-31`)\n  - Fiscal year 2022 (period end `2022-12-31`)\n  - Fiscal year 2023 (period end `2023-12-31`)\n  - Fiscal year 2024 (period end `2024-12-31`)\n  - Fiscal year 2025 (period end `2025-12-31`)\n- **GOOGL**: `gross_profit` is `NULL` for:\n  - Fiscal year 2021 (period end `2021-12-31`)\n  - Fiscal year 2022 (period end `2022-12-31`)\n  - Fiscal year 2023 (period end `2023-12-31`)\n  - Fiscal year 2024 (period end `2024-12-31`)\n  - Fiscal year 2025 (period end `2025-12-31`)\n\nIn contrast, **AAPL**, **MSFT**, and **NVDA** have gross profit reported for all of their recorded fiscal years.\n\n### SQL used\n```sql\nSELECT \n    ticker, \n    COUNT(*) AS total_records, \n    COUNT(gross_profit) AS records_with_gross_profit, \n    COUNT(*) - COUNT(gross_profit) AS records_with_null_gross_profit \nFROM financials \nGROUP BY ticker \nORDER BY ticker;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "Which companies have no gross profit reported (e.g. gross profit is NULL or not present) in the financials database?"
+        }
+      }
+    ],
+    "seconds": 32.3
+  },
+  {
+    "id": "sql_06",
+    "question": "Which company had the highest revenue in 2026?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "For fiscal year 2026, data is only available for three of the five companies in the database (AAPL, MSFT, and NVDA; AMZN and GOOGL do not have fiscal year 2026 data recorded). Therefore, an overall highest across all five companies cannot be definitively determined.\n\nAmong the companies with available data for fiscal year 2026, **AAPL** had the highest revenue:\n\n* **AAPL**: $478,834.0 million USD (fiscal year: 2026, period end: 2026-09-26)\n* **MSFT**: $331,839.0 million USD (fiscal year: 2026, period end: 2026-06-30)\n* **NVDA**: $215,938.0 million USD (fiscal year: 2026, period end: 2026-01-25)\n\n*(Units: USD millions)*\n\n### SQL used\n```sql\nSELECT ticker, fiscal_year, period_end, revenue \nFROM financials \nWHERE fiscal_year = 2026 \nORDER BY revenue DESC;\n```\n\nRoute: sql",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "Which company had the highest revenue in fiscal year 2026? Please provide the revenue, fiscal year, period end, and units for all available companies in 2026."
+        }
+      }
+    ],
+    "seconds": 30.0
+  },
+  {
+    "id": "sql_07",
+    "question": "What was Amazon's R&D spend?",
+    "expected_route": "sql",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "### Financial Data\n\nAmazon does not report a separate standard research and development (R&D) expense line item in its SEC XBRL financial statements. Consequently, `rnd_expense` is **NULL** (not reported) across all available fiscal years:\n\n* **FY 2021** (period end: `2021-12-31`): **NULL** (not reported)\n* **FY 2022** (period end: `2022-12-31`): **NULL** (not reported)\n* **FY 2023** (period end: `2023-12-31`): **NULL** (not reported)\n* **FY 2024** (period end: `2024-12-31`): **NULL** (not reported)\n* **FY 2025** (period end: `2025-12-31`): **NULL** (not reported)\n\n---\n\n### 10-K Filing Disclosures (Technology & Development Spending)\n\nThe narrative sections of Amazon's 10-K filing do not present a standalone definition or breakdown for a discrete \"Research and Development\" accounting line item. However, the **FY 2025 10-K filing** discusses its technology, infrastructure, and development investments:\n\n* **Technology & Infrastructure Cost Drivers:** Amazon cites \"the extent to which we invest in technology and infrastructure, fulfillment, and other expense categories\" as a major driver causing fluctuations in sales and operating results [AMZN FY2025, Item 1A, p. 14]. Results also depend on the \"timing, effectiveness, and costs of expansion and upgrades of our systems and infrastructure\" and price increases for \"technology infrastructure products, including as a result of inflationary pressures\" [AMZN FY2025, Item 1A, p. 14].\n* **Infrastructure Scaling:** Global operational expansion includes \"scaling our infrastructure to support our retail and services businesses (including our technology infrastructure), and adopting and utilizing artificial intelligence and machine learning technologies\" [AMZN FY2025, Item 1A, p. 13]. A significant portion of these investments and expenses is fixed [AMZN FY2025, Item 1A, p. 13].\n* **AI and New Technology Development:** Amazon makes significant investments in the \"development and adoption of automation, artificial intelligence, and machine learning technologies for customer and internal use\" [AMZN FY2025, Item 1A, p. 10]. If expected benefits fail to materialize, Amazon risks an inability to recoup these investments, which could lead to write-downs or write-offs [AMZN FY2025, Item 1A, p. 10].\n* **Competitive Pressures:** Competitors may devote greater resources to technology, infrastructure, fulfillment, and marketing [AMZN FY2025, Item 1, p. 5; AMZN FY2025, Item 1A, p. 8]. Competition in areas like web computing, AI, and digital content may force increased spending [AMZN FY2025, Item 1A, p. 8].\n* **Technical Personnel:** Intense competition for software engineers, computer scientists, and other technical personnel (especially in AI/machine learning) affects operating and payroll costs [AMZN FY2025, Item 1, p. 5; AMZN FY2025, Item 1A, p. 16].\n\n---\n\n### SQL used\n```sql\nSELECT ticker, fiscal_year, period_end, rnd_expense \nFROM financials \nWHERE ticker = 'AMZN' \nORDER BY fiscal_year;\n```\n\nRoute: both",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "What was Amazon's R&D spend (research and development / technology and content) across all available fiscal years?"
+        }
+      },
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What does Amazon report or disclose in its 10-K filings regarding research and development (R&D) expenses or Technology and Content / Technology and Infrastructure spending?"
+        }
+      }
+    ],
+    "seconds": 101.7
+  },
+  {
+    "id": "docs_01",
+    "question": "What risks does Nvidia list about export controls?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its fiscal year 2026 Form 10-K (Item 1A, \"Risk Factors\"), NVIDIA details several significant risks stemming from U.S. and international export controls:\n\n### 1. Foreclosure from the China Market and Lost Revenue\n* **Market Exclusion:** NVIDIA notes that under current rules and geopolitical conditions, it cannot create and deliver a competitive product for China\u2019s data center market that receives approval from both the U.S. and Chinese governments [NVDA FY2026, Item 1A, p. 29].\n* **Effective Foreclosure:** As of the end of fiscal year 2026, NVIDIA was effectively foreclosed from competing in China's data center compute market, which has created material and adverse impacts on its business, financial condition, and operating results [NVDA FY2026, Item 1A, p. 29].\n\n### 2. Harm to Long-Term Competitive Position\n* **Competitor Ecosystem Growth:** Foreclosure from China has enabled competitors to build larger developer and customer ecosystems to challenge NVIDIA globally [NVDA FY2026, Item 1A, p. 29].\n* **Customer \"Design-Out\" and Alternative Sourcing:** Export controls encourage customers in China, the Middle East, Europe, Latin America, and Southeast Asia to seek alternatives from semiconductor suppliers based outside the U.S. (such as in China, Europe, and Israel), develop internal solutions, or deliberately \"design-out\" U.S. semiconductors to reduce regulatory risk and compliance burdens [NVDA FY2026, Item 1A, p. 29, 30].\n* **Disproportionate Impact:** Export controls place NVIDIA at a competitive disadvantage relative to competitors selling chips not covered by the restrictions, while increasing the perceived risk of investing in U.S. advanced semiconductors [NVDA FY2026, Item 1A, p. 30].\n\n### 3. Regulatory Uncertainty and Burdensome Licensing Mandates\n* **Rule Changes and Worldwide Scope:** U.S. controls have expanded beyond specific countries to include worldwide restrictions (such as the proposed AI Diffusion Interim Final Rule in 2025, which was rescinded pending a replacement rule, and legislative proposals like the GAIN AI Act) [NVDA FY2026, Item 1A, p. 29].\n* **Burdensome or Denied Licenses:** Export licenses can be denied, delayed until business opportunities evaporate, made temporary, or conditioned on burdensome operational, financial, or tracking requirements [NVDA FY2026, Item 1A, p. 29].\n* **Mandated Hardware Features:** Potential mandates requiring tracking or throttling mechanisms that disable or impair GPUs could introduce system vulnerabilities, create legal liability, and depress product demand [NVDA FY2026, Item 1A, p. 29].\n\n### 4. Supply Chain, Inventory, and Product Spillovers\n* **Inventory Write-Downs:** Sudden rule changes can make existing inventories unsellable or lead to excess purchase obligations, as NVIDIA experienced with the H20 [NVDA FY2026, Item 1A, p. 28, 30].\n* **Supply and Distribution Disruptions:** Export controls can disrupt distribution chains, particularly for products warehoused in and distributed from Hong Kong [NVDA FY2026, Item 1A, p. 28, 30].\n* **Deemed Exports and R&D:** Controls may limit research and development teams from executing product roadmaps due to deemed export rules [NVDA FY2026, Item 1A, p. 28].\n* **Networking and Gaming Impact:** Restrictions on data center GPUs depress demand for paired networking products, and the U.S. government could impose export controls on high-speed interconnects or future high-performance gaming GPUs [NVDA FY2026, Item 1A, p. 30].\n\n### 5. Foreign Retaliation and Regulatory Action in China\n* **Mellanox Antitrust Finding:** In September 2025, Chinese antitrust regulators issued a preliminary finding that NVIDIA's compliance with U.S. export controls\u2014by supplying degraded products to China\u2014unfairly discriminated against Chinese customers, allegedly violating commitments made during the Mellanox acquisition and risking fines or business restrictions [NVDA FY2026, Item 1A, p. 28].\n* **Domestic Promotion and Chinese Standards:** Chinese authorities encourage domestic customers to buy from local competitors and have introduced accelerator performance standards that could effectively bar NVIDIA even if U.S. export rules change [NVDA FY2026, Item 1A, p. 30].\n\n### 6. Compliance, Legal Penalties, and Reputational Harm\n* **Penalties:** Failure to comply with U.S. or foreign export control laws could result in severe legal penalties, even if violations are unintentional [NVDA FY2026, Item 1A, p. 27].\n* **Reputation:** NVIDIA notes that unsubstantiated reports of product diversion or public allegations that it adheres only to the letter but not the \"spirit\" of regulations or exploits \"loopholes\" can harm relationships with partners and damage its reputation [NVDA FY2026, Item 1A, p. 30].\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What risks does NVIDIA list in its 10-K filings regarding export controls?"
+        }
+      }
+    ],
+    "seconds": 60.8
+  },
+  {
+    "id": "docs_02",
+    "question": "How does Apple describe its foreign currency risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its FY2026 Form 10-K, Apple describes its foreign currency risk across **Item 1A (Risk Factors)** and **Item 7A (Quantitative and Qualitative Disclosures About Market Risk)** as follows:\n\n### Nature of Exposure\n* Apple\u2019s foreign exchange rate risk stems primarily from being a net receiver of currencies other than the U.S. dollar, with exposures relating to non\u2013U.S. dollar\u2013denominated sales, cost of sales, and operating expenses worldwide [AAPL FY2026, Item 1A, p. 23; Item 7A, p. 35].\n* Fluctuations in exchange rates also impact the fair values of certain assets and liabilities [AAPL FY2026, Item 7A, p. 35].\n\n### Impact on Operations and Financial Performance\n* **Strengthening U.S. Dollar (Weakening Foreign Currencies):**\n  * A stronger U.S. dollar negatively affects Apple\u2019s net sales and gross margins when expressed in U.S. dollars [AAPL FY2026, Item 7A, p. 35].\n  * It diminishes the U.S. dollar value of foreign currency\u2013denominated sales and earnings, typically prompting Apple to increase international prices, which can reduce consumer demand [AAPL FY2026, Item 1A, p. 23].\n  * If Apple chooses not to raise prices for competitive or other reasons, the U.S. dollar value of gross margins earned on foreign sales is adversely impacted [AAPL FY2026, Item 1A, p. 23].\n* **Weakening U.S. Dollar (Strengthening Foreign Currencies):**\n  * Although generally beneficial to foreign-denominated sales and earnings, a weaker dollar may lead Apple to reduce international pricing or incur losses on its foreign currency derivatives [AAPL FY2026, Item 1A, p. 23].\n  * It can also increase the cost of product components denominated in foreign currencies, negatively impacting gross margins [AAPL FY2026, Item 1A, p. 23].\n\n### Risk Management and Hedging Limitations\n* To manage foreign exchange risk, Apple uses derivative instruments (such as forward and option contracts), offsets exposures, or adjusts local currency pricing [AAPL FY2026, Item 1A, p. 23; Item 7A, p. 35].\n* Apple notes it may choose not to hedge certain exposures due to prohibitive costs or accounting considerations [AAPL FY2026, Item 7A, p. 35].\n* Apple cautions that hedging activities may not fully offset adverse movements in foreign exchange rates over the limited durations hedges remain in place [AAPL FY2026, Item 1A, p. 23].\n\n### Quantitative Market Risk Assessment (Value-at-Risk)\n* Apple uses a Monte Carlo simulation value-at-risk (VAR) model to evaluate potential fair value losses on its foreign currency derivative positions [AAPL FY2026, Item 7A, p. 35].\n* Based on this model, Apple estimated with 95% confidence a maximum one-day loss in fair value of $560 million as of September 26, 2026 (compared to $590 million as of September 27, 2025) [AAPL FY2026, Item 7A, p. 35].\n* Apple notes that changes in the fair values of these derivatives are generally offset by changes in the underlying foreign currency exposures [AAPL FY2026, Item 7A, p. 35].\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "How does Apple describe its foreign currency risk in its 10-K filings?"
+        }
+      }
+    ],
+    "seconds": 33.1
+  },
+  {
+    "id": "docs_03",
+    "question": "What does Microsoft say about AI regulation or AI risks?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its Form 10-K filing, Microsoft discusses AI-related risks and regulatory considerations across cybersecurity, governance/regulation, and operational impacts:\n\n### 1. AI-Driven Cybersecurity Risks and Attack Surfaces\n* **Adversary use of AI:** Microsoft notes that threat actors utilize emerging technologies such as AI and machine learning to increase the speed and scale of attacks by automating reconnaissance and targeting, generating and refining malicious code, and accelerating vulnerability exploitation, which reduces the time Microsoft has to detect and mitigate threats [MSFT FY2026, Item 1A, p.21].\n* **New attack vectors from AI integration:** Increasing internal and third-party use of AI\u2014including models, algorithms, copilots, and autonomous or semi-autonomous agents\u2014may create new attack surfaces and methods for adversaries [MSFT FY2026, Item 1A, p.21].\n* **Third-party risks:** Third parties utilized by Microsoft are also exposed to AI-based enhanced cybersecurity risks [MSFT FY2026, Item 1A, p.21].\n\n### 2. AI Governance and Evolving Regulation\n* **Keeping pace with regulation:** Microsoft highlights the risk that its business policies and internal security controls may fail to keep pace with emerging threats or the evolving regulatory landscape [MSFT FY2026, Item 1A, p.21].\n* **Regulatory compliance:** Under its broader discussion of government regulation, Microsoft notes it is subject to evolving global regulations (such as user privacy, data protection, and online content, as well as specific frameworks like the EU Digital Markets Act and EU Digital Services Act) and implements compliance programs and safeguards to adapt to changing legal requirements [MSFT FY2026, Item 1, p.13].\n* **Responsible AI commitment:** Microsoft states that it is committed to making AI available responsibly and designing and deploying AI with safety and security from the outset [MSFT FY2026, Item 1, p.4].\n\n### 3. Operational and Cost Risks Related to AI\n* **Margin pressure:** Ongoing investments in cloud and AI infrastructure and devices will continue to increase operating costs and may reduce operating margins [MSFT FY2026, Item 7, p.40].\n* **Infrastructure and supply chain constraints:** Datacenter expansion to meet growing AI demand depends on buildable land, predictable power, networking supplies, and key hardware components (including GPUs), where disruptions or limited qualified suppliers could hinder operations [MSFT FY2026, Item 1, p.12; MSFT FY2026, Item 7, p.40].\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What does Microsoft say about AI regulation or AI risks in its 10-K filings?"
+        }
+      }
+    ],
+    "seconds": 62.7
+  },
+  {
+    "id": "docs_04",
+    "question": "What drives Amazon's revenue growth according to its filing?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "According to Amazon\u2019s **FY2025 Form 10-K**, revenue and revenue growth are driven by several key factors across its customer sets, business segments, and operational capabilities:\n\n### 1. Growth in Customer and Seller Demand\n* **Customer Retention and Acquisition:** Revenue growth depends primarily on the continued growth of demand for the products and services offered by Amazon or its third-party sellers, specifically the ability to retain and increase sales to existing customers, attract new customers, and satisfy customer demands [AMZN FY2025, Item 1A, p. 14].\n* **Seller Network Expansion:** Revenue is driven by retaining and expanding the network of third-party sellers who sell in Amazon's stores and use fulfillment services, from which Amazon earns fixed fees, percentages of sales, and activity fees [AMZN FY2025, Item 1, p. 4; Item 1A, p. 14].\n* **Value Proposition (Price, Selection, and Convenience):** Amazon focuses on low prices, broad selection, fast and free delivery, easy-to-use functionality, and subscription benefits such as Amazon Prime to drive retail traffic and purchases [AMZN FY2025, Item 1, p. 4; Item 1A, p. 14].\n\n### 2. Segment and Service Offerings\nAmazon organizes its operations into three main segments\u2014**North America**, **International**, and **Amazon Web Services (AWS)**\u2014which generate revenue across multiple primary customer sets [AMZN FY2025, Item 1, p. 4]:\n* **Consumers:** Purchases in online and physical stores, electronic devices (e.g., Kindle, Fire TV, Echo, Ring), media content, and memberships like Amazon Prime [AMZN FY2025, Item 1, p. 4].\n* **Amazon Web Services (AWS):** On-demand technology services provided to developers, enterprises, government agencies, and academic institutions, including compute, storage, database, analytics, and artificial intelligence/machine learning services [AMZN FY2025, Item 1, p. 4].\n* **Advertising Services:** Growth in advertising programs such as sponsored ads, display, and video advertising offered to sellers, vendors, publishers, and authors [AMZN FY2025, Item 1, p. 4].\n\n### 3. Technology Adoption and Expansion\n* **Adoption Rates:** Revenue is influenced by changes in usage and adoption rates of e-commerce, the internet, web services, electronic devices, satellite communications, and artificial intelligence and machine learning technologies [AMZN FY2025, Item 1A, p. 14].\n* **Geographic and Product Expansions:** The success of expanding into new geographic regions, product categories, and service lines, alongside investments in technology, systems, and fulfillment infrastructure [AMZN FY2025, Item 1A, p. 14].\n\n### 4. Seasonality and Macro Factors\n* **Seasonality:** Amazon's retail business experiences seasonality, with a disproportionate amount of retail sales volume occurring during the fourth quarter ending December 31 [AMZN FY2025, Item 1, p. 5; Item 1A, p. 12].\n* **Foreign Exchange and Macro Conditions:** Revenue is affected by worldwide economic conditions and currency fluctuations (for example, foreign exchange rate fluctuations contributed an increase of $4.9 billion to International segment net sales in 2025) [AMZN FY2025, Item 7A, p. 42; Item 1A, p. 14].\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What drives Amazon's revenue growth according to its 10-K filing?"
+        }
+      }
+    ],
+    "seconds": 44.3
+  },
+  {
+    "id": "docs_05",
+    "question": "What does Google say about competition?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its FY2025 Form 10-K filing, Alphabet (Google) states that its business operates in a rapidly evolving, intensely competitive environment characterized by new and disruptive technologies [GOOGL FY2025, Item 1, p. 9; Item 1A, p. 14].\n\n### Key Areas of Competition\nAlphabet emphasizes that it faces \"formidable competition in every aspect of our business,\" including [GOOGL FY2025, Item 1, p. 9]:\n* **Search and Information:** General purpose search engines, vertical search engines, and e-commerce platforms (such as travel, jobs, and health queries) where users navigate directly rather than through Google.\n* **Advertising:** Online advertising platforms and networks (including shopping and streaming), as well as traditional offline media (billboards, television, radio, and print).\n* **Artificial Intelligence (AI):** AI model developers and providers of AI products and services.\n* **Cloud Services:** Enterprise cloud service providers.\n* **Digital Video, Content, and Social Media:** Digital video services, digital content and app platform providers, and social networks used for information and referrals.\n* **Hardware and Devices:** Companies designing, manufacturing, and marketing consumer hardware products (smartphones, home devices, wearables).\n* **Workspace & Connectivity:** Workspace communication and connectivity product providers.\n\n### Competitive Factors and Risks\n* **Success Factors:** Competing successfully depends heavily on continuously developing and distributing innovative products and technologies [GOOGL FY2025, Item 1, p. 11]. In advertising, success relies on attracting and retaining users (for whom alternatives are \"literally one click away\"), advertisers, and content providers [GOOGL FY2025, Item 1, p. 11].\n* **Competitor Strengths:** Competitors range from established global companies to emerging startups; some have longer operating histories, well-established relationships, or the ability to innovate faster and more cost-effectively [GOOGL FY2025, Item 1A, p. 14].\n* **AI and Infrastructure Investments:** AI technologies are highly competitive and require significant capital in technical infrastructure (including custom TPUs) and R&D [GOOGL FY2025, Item 1A, p. 14]. Competitors may develop superior or more cost-effective AI solutions, or obtain proprietary rights that could limit Alphabet's offerings [GOOGL FY2025, Item 1A, p. 16].\n* **Business Risks:** A failure to anticipate technology shifts or customer needs could reduce product usage, slow revenue growth, and put downward pressure on operating margins [GOOGL FY2025, Item 1A, p. 14, 16].\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What does Google (Alphabet) say about competition in its 10-K filing?"
+        }
+      }
+    ],
+    "seconds": 32.7
+  },
+  {
+    "id": "docs_06",
+    "question": "What is Tesla's biggest risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The available 10-K filings do not address this question. The database only contains filings for Apple (AAPL), Microsoft (MSFT), Amazon (AMZN), Alphabet (GOOGL), and NVIDIA (NVDA); filings for Tesla (TSLA) are not available.\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What are the key or biggest risks reported by Tesla in its 10-K filing?"
+        }
+      }
+    ],
+    "seconds": 22.8
+  },
+  {
+    "id": "docs_07",
+    "question": "Why did Nvidia's revenue grow?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The 10-K filings do not address the reasons for NVIDIA's revenue growth. \n\nSpecifically, the indexed Form 10-K filing for NVIDIA (fiscal year 2026) includes Item 1 (Business), Item 1A (Risk Factors), and Item 7A (Quantitative and Qualitative Disclosures about Market Risk), but does not contain Item 7 (Management's Discussion and Analysis of Financial Condition and Results of Operations), which is where management's explanation of year-over-year revenue growth is typically reported.\n\nRoute: docs",
+    "tool_calls": [
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "Why did Nvidia's revenue grow according to its 10-K filings?"
+        }
+      }
+    ],
+    "seconds": 74.3
+  },
+  {
+    "id": "mixed_01",
+    "question": "How did Nvidia's revenue change over the years, and what does its filing say drove it?",
+    "expected_route": "both",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "### NVIDIA Revenue Change Over the Years\n\nAccording to the financial database, NVIDIA's (ticker: NVDA) revenue across fiscal years is as follows (all values in USD millions):\n\n- **Fiscal Year 2022** (period end: `2022-01-30`): **26,914.0 USD millions**\n- **Fiscal Year 2023** (period end: `2023-01-29`): **26,974.0 USD millions** (+60.0 USD millions or +0.22% YoY)\n- **Fiscal Year 2024** (period end: `2024-01-28`): **60,922.0 USD millions** (+33,948.0 USD millions or +125.85% YoY)\n- **Fiscal Year 2025** (period end: `2025-01-26`): **130,497.0 USD millions** (+69,575.0 USD millions or +114.20% YoY)\n- **Fiscal Year 2026** (period end: `2026-01-25`): **215,938.0 USD millions** (+85,441.0 USD millions or +65.47% YoY)\n\nNVIDIA's revenue was relatively flat between FY 2022 and FY 2023, followed by rapid acceleration beginning in FY 2024, more than doubling to 60,922.0 USD millions, doubling again in FY 2025 to 130,497.0 USD millions, and reaching 215,938.0 USD millions in FY 2026.\n\n---\n\n### What the Filing Says Drove Revenue and Demand\n\nIn NVIDIA\u2019s Form 10-K for fiscal year 2026, Item 7 (*Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations*), which typically provides management's detailed year-over-year revenue discussion, is not contained in the indexed filing database. However, NVIDIA\u2019s indexed Form 10-K sections (**Item 1** and **Item 1A**) outline several primary factors and market dynamics that have driven and impacted revenue and demand over time:\n\n1. **AI and Accelerated Computing Demand:**\n   - Growth is fueled by the rapid expansion of artificial intelligence (AI) and high-performance computing (HPC) workloads across major cloud providers, enterprises, and AI model makers [NVDA FY2026, Item 1, p. 5].\n   - Product transitions drive adoption, including the introduction of the Blackwell architecture in fiscal year 2025 and the unveiling of the Rubin platform in fiscal year 2026 [NVDA FY2026, Item 1, p. 7]. However, transitions to new products can also decrease demand for existing products [NVDA FY2026, Item 1A, p. 17].\n\n2. **Factors Driving Demand and Revenue Fluctuations:**\n   - Availability of sufficient data center capacity or power/energy for customers to procure [NVDA FY2026, Item 1A, p. 17].\n   - Changes in product development cycles and time to market [NVDA FY2026, Item 1A, p. 17].\n   - Rapidly changing technology or customer requirements, as well as new or unexpected end-use cases [NVDA FY2026, Item 1A, p. 17].\n   - Purchasing decisions and inventory levels held by channel partners, distributors, original design manufacturers (ODMs), and original equipment manufacturers (OEMs) [NVDA FY2026, Item 1A, p. 17].\n   - Shifts in business and economic conditions or sudden public health disruptions/lockdowns [NVDA FY2026, Item 1A, p. 17].\n\n3. **Supply and Component Constraints:**\n   - NVIDIA's ability to sell finished products has been and could be impeded when necessary components from third parties are unavailable [NVDA FY2026, Item 1A, p. 17].\n\n4. **Pricing Dynamics:**\n   - Revenue has been impacted by changes in average selling prices, including reductions driven by channel pricing programs, as well as price increases passed along due to rising supplier costs [NVDA FY2026, Item 1A, p. 17].\n\n5. **Customer Concentration:**\n   - A large portion of revenue is concentrated among a small number of customers. In fiscal year 2026, sales to one direct customer accounted for 22% of total revenue, and sales to another direct customer accounted for 14% of total revenue, both primarily in the Compute & Networking segment [NVDA FY2026, Item 1A, p. 25].\n\n6. **Export Controls and Regulations:**\n   - Unilateral and multilateral export controls targeting AI-associated GPUs and related products have limited and could further restrict downstream customers worldwide from acquiring and deploying NVIDIA systems, directly impacting revenue [NVDA FY2026, Item 1A, p. 27].\n\n---\n\n### SQL used\n```sql\nSELECT fiscal_year, period_end, revenue \nFROM financials \nWHERE ticker = 'NVDA' \nORDER BY fiscal_year ASC;\n```\n\nRoute: both",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "How did Nvidia's revenue change over the years? Please provide revenue by fiscal year with period end and units in USD millions."
+        }
+      },
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What does Nvidia's 10-K filing say drove changes in revenue over the years?"
+        }
+      }
+    ],
+    "seconds": 72.0
+  },
+  {
+    "id": "mixed_02",
+    "question": "Compare Apple's R&D spend trend with what its 10-K says about R&D investment.",
+    "expected_route": "both",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "### Apple's R&D Spend Trend (Financial Data)\n\nAccording to the financial records, Apple's (AAPL) Research & Development (R&D) spending has grown steadily over the past five fiscal years:\n\n* **Fiscal Year 2022** (Period end: 2022-09-24): **$26,251.0 million**\n* **Fiscal Year 2023** (Period end: 2023-09-30): **$29,915.0 million** (+13.96% YoY)\n* **Fiscal Year 2024** (Period end: 2024-09-28): **$31,370.0 million** (+4.86% YoY)\n* **Fiscal Year 2025** (Period end: 2025-09-27): **$34,550.0 million** (+10.14% YoY)\n* **Fiscal Year 2026** (Period end: 2026-09-26): **$45,765.0 million** (+32.46% YoY)\n\nOverall, Apple's R&D spending expanded from $26,251.0 million in FY2022 to $45,765.0 million in FY2026, representing a cumulative increase of 74.34%.\n\n---\n\n### What Apple's 10-K Filing Says About R&D Investment\n\nApple\u2019s **FY2026 10-K filing** provides the qualitative context, strategy, and risk factors associated with its R&D investments:\n\n* **Full-Solution Strategy and Necessity of Significant Investment:** Apple's core business model involves designing and developing nearly the entire solution\u2014including hardware, operating systems, software applications, and related services [AAPL FY2026, Item 1, p.6; Item 1A, p.10]. Because it develops the entire integrated solution, Apple states that it \"must make significant investments in R&D\" [AAPL FY2026, Item 1A, p.10].\n* **Rapid Innovation and Marketplace Transitions:** Apple competes in highly dynamic markets characterized by rapid technological advances, short product life cycles, and evolving industry standards. Continued competitiveness depends on managing frequent introductions and transitions of competitive products, services, and technologies [AAPL FY2026, Item 1, p.7; Item 1A, p.10].\n* **Portfolio Expansion and Methods:** Apple develops new technologies to enhance existing offerings and expand its portfolio via internal R&D, intellectual property licensing, and acquisitions of third-party businesses and technologies [AAPL FY2026, Item 1, p.7].\n* **Talent and Innovation:** Although Apple protects its innovations through patents, designs, copyrights, and trademarks worldwide, it emphasizes that it \"relies primarily on the innovative skills, technical competence and marketing abilities of its personnel\" [AAPL FY2026, Item 1, p.7].\n* **Artificial Intelligence (AI) Investments:** Apple notes that it competes in the development and deployment of artificial intelligence and has made significant investments in AI features, infrastructure, and personnel, including commitments to secure data center capacity, components, equipment, and energy resources [AAPL FY2026, Item 1, p.6; Item 1A, p.17].\n* **Investment Risks & Uncertain Returns:** Apple cautions that its significant R&D investments may not achieve expected returns, and it may not be able to develop and market new products, services, and technologies successfully [AAPL FY2026, Item 1A, p.10]. Emerging ventures such as AI technologies introduce operational, legal, and financial risks, and their deployment may not enhance offerings or be profitable [AAPL FY2026, Item 1A, p.17].\n\n*(Note: The indexed 10-K text does not include Item 7's quantitative breakdown or management's line-by-line discussion of specific dollar changes for R&D expenditures).*\n\n---\n\n### Comparison Summary\n\nThe financial numbers reflect a consistent, accelerating upward trend in R&D spending, notably jumping by 32.46% in FY2026 to $45,765.0 million. This aligns with Apple's 10-K disclosures emphasizing that designing full-solution architectures (hardware, software, operating systems, and services) necessitates \"significant investments in R&D,\" alongside major resource commitments toward emerging technologies like artificial intelligence features, infrastructure, and personnel.\n\n---\n\n### SQL used\n```sql\nSELECT fiscal_year, period_end, rnd_expense \nFROM financials \nWHERE ticker = 'AAPL' \nORDER BY fiscal_year ASC;\n```\n\nRoute: both",
+    "tool_calls": [
+      {
+        "name": "sql_analyst",
+        "args": {
+          "request": "What is the trend of Apple's R&D (research and development) spending over all available fiscal years? Provide fiscal years, period end dates, and amounts in USD millions."
+        }
+      },
+      {
+        "name": "docs_analyst",
+        "args": {
+          "request": "What does Apple's 10-K filing say about its research and development (R&D) investment, objectives, and strategy? Include any explanations or discussion of R&D spending."
+        }
+      }
+    ],
+    "seconds": 55.1
+  }
+]

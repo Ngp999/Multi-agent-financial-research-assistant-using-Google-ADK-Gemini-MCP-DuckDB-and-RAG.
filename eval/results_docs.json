@@ -1,0 +1,381 @@
+[
+  {
+    "id": "docs_01",
+    "question": "What risks does Nvidia list about export controls?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its fiscal year 2026 Form 10-K, Nvidia outlines several significant risks associated with U.S. and international export controls and trade restrictions:\n\n### 1. Market Foreclosure and Competitive Disadvantage\n* **Effective Foreclosure from China:** Nvidia stated that as of the end of fiscal year 2026, it was \"effectively foreclosed from competing in China's data center computing/compute market\" because it could not deliver a competitive product that satisfies both U.S. and Chinese regulatory requirements [NVDA FY2026, Item 1A, p.29].\n* **Competitor Ecosystem Expansion:** Foreclosure from China has enabled competitors to build larger customer and developer ecosystems to challenge Nvidia globally [NVDA FY2026, Item 1A, p.29].\n* **Customer \"Design-Outs\" and Product Substitution:** Export controls encourage overseas customers in regions like China, Europe, Latin America, and Southeast Asia to develop internal solutions or \"design-out\" U.S. semiconductors to reduce compliance risks and burdens [NVDA FY2026, Item 1A, p.29, p.30].\n\n### 2. Licensing Uncertainty and Burdensome Requirements\n* **Delays and Business Loss:** Obtaining export licenses is complex, and delays can cause significant business opportunities to evaporate before licenses are granted [NVDA FY2026, Item 1A, p.29].\n* **Burdensome or Temporary Approvals:** Even when granted, licenses may be temporary, impose restrictive conditions on the installation, maintenance, and use of products, or require financial terms that Nvidia or its customers cannot or will not fulfill [NVDA FY2026, Item 1A, p.29].\n* **Worldwide Scope and Regulatory Shifts:** Expanding regulations (such as worldwide licensing proposals like the AI Diffusion Interim Final Rule and its pending replacement) create complex compliance schemes and heighten business uncertainty [NVDA FY2026, Item 1A, p.28, p.29].\n\n### 3. Financial Losses and Excess Inventory\n* **Inventory Write-Downs:** Rapidly shifting controls risk rendering products unsaleable by the time they reach market. For example, export licensing requirements on H20 chips led to a $4.5 billion charge in the first quarter of fiscal year 2026 for excess inventory and purchase obligations [NVDA FY2026, Item 1A, p.28, p.30].\n* **Inability to Pass on Tariffs:** Where sales under license are allowed, Nvidia notes it may be unable to pass along tariffs to customers, raising costs and harming margins [NVDA FY2026, Item 1A, p.29].\n\n### 4. Supply Chain, Operational, and R&D Disruptions\n* **Distribution Logistics:** Export controls threaten distribution networks, particularly because a substantial portion of Nvidia\u2019s products are warehoused in and distributed from Hong Kong [NVDA FY2026, Item 1A, p.30].\n* **Impact on Cloud and Adjacent Products:** Controls on data center GPUs reduce demand for complementary networking products (such as high-speed interconnects) and constrain the ability of cloud service providers and Nvidia's own AI cloud services to serve downstream customers [NVDA FY2026, Item 1A, p.28, p.30].\n* **Deemed Export Restrictions:** Limitations may impede Nvidia's research and development personnel from executing product roadmaps and meeting business objectives on schedule [NVDA FY2026, Item 1A, p.28].\n\n### 5. Foreign Retaliation and Regulatory Scrutiny\n* **Chinese Antitrust and Retaliation Risks:** Chinese regulators published preliminary findings that Nvidia\u2019s compliance with U.S. export controls (by supplying degraded products) unfairly discriminated against Chinese customers and violated commitments made during the Mellanox acquisition, creating risks of financial penalties and operational restrictions in China [NVDA FY2026, Item 1A, p.28].\n* **Hostile Local Standards:** The Chinese government has discouraged domestic customers from purchasing Nvidia's products and proposed local accelerator efficiency standards that Nvidia may be prevented from meeting [NVDA FY2026, Item 1A, p.30].\n\n### 6. Mandated Chip Features and Reputational Harm\n* **Technical Mandates:** Potential government-mandated hardware features\u2014such as chip tracking or throttling mechanisms to disable unauthorized systems\u2014could introduce system vulnerabilities, liability, and reduced demand [NVDA FY2026, Item 1A, p.29].\n* **Allegations of Evasion:** Reports or accusations of product diversion, or claims that Nvidia adheres only to the letter rather than the spirit of regulations, can harm customer relationships and the company's reputation even when unfounded [NVDA FY2026, Item 1A, p.30].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "export controls export restrictions China",
+          "section": "Item 1A",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"export controls\" risks",
+          "ticker": "NVDA",
+          "fiscal_year": 2026,
+          "section": "Item 1A"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "section": "Item 1A",
+          "ticker": "NVDA",
+          "query": "\"Over the past three years, we have been subject to a series of shifting\"",
+          "fiscal_year": 2026
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "section": "Item 1A",
+          "ticker": "NVDA",
+          "fiscal_year": 2026,
+          "query": "\"Over the past three years, we have been subject to a series of shifting and expanding export control\""
+        }
+      }
+    ],
+    "seconds": 48.7
+  },
+  {
+    "id": "docs_02",
+    "question": "How does Apple describe its foreign currency risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its FY 2026 Form 10-K, Apple describes its foreign currency risk through both qualitative risk disclosures and quantitative market risk evaluations:\n\n### Nature of Exposure\n* **Net Receiver of Foreign Currencies:** Apple's exposure primarily stems from being a net receiver of currencies other than the U.S. dollar, with primary exposure relating to non-U.S. dollar-denominated sales, cost of sales, and operating expenses worldwide [AAPL FY2026, Item 7A, p. 35; Item 1A, p. 23].\n* **Strengthening U.S. Dollar / Weakening Foreign Currencies:** A stronger U.S. dollar negatively impacts Apple\u2019s net sales and gross margins expressed in U.S. dollars [AAPL FY2026, Item 7A, p. 35]. Weakening foreign currencies generally lead Apple to raise international product prices, which can reduce customer demand; alternatively, choosing not to raise international prices for competitive reasons adversely affects the U.S. dollar value of gross margins [AAPL FY2026, Item 1A, p. 23].\n* **Strengthening Foreign Currencies:** Although generally beneficial to foreign currency-denominated sales and earnings, stronger foreign currencies can increase component costs denominated in those currencies, prompt Apple to reduce international pricing, or result in losses on foreign currency derivative instruments [AAPL FY2026, Item 1A, p. 23].\n* **Balance Sheet Effects:** Fluctuations in exchange rates may also alter the fair values of certain assets and liabilities [AAPL FY2026, Item 7A, p. 35].\n\n### Risk Management and Hedging\n* To protect against foreign exchange rate risk, Apple uses derivative instruments (such as foreign currency forward and option contracts), offsets exposures, or adjusts local currency pricing for products and services [AAPL FY2026, Item 7A, p. 35; Item 1A, p. 23].\n* Apple notes it may choose not to hedge certain exposures due to reasons such as accounting considerations or prohibitive costs [AAPL FY2026, Item 7A, p. 35].\n* The company cautions that hedging activities may not effectively offset all adverse financial effects of unfavorable currency movements over the limited period hedges are in place [AAPL FY2026, Item 1A, p. 23].\n\n### Quantitative Disclosures (Value-at-Risk)\n* Apple evaluates its foreign currency derivative positions using a Value-at-Risk (VAR) model based on a Monte Carlo simulation [AAPL FY2026, Item 7A, p. 35].\n* Based on this model, Apple estimated with 95% confidence a maximum one-day loss in fair value to its foreign currency derivative positions of $560 million as of September 26, 2026, and $590 million as of September 27, 2025, while noting that changes in underlying foreign currency exposures generally offset these changes [AAPL FY2026, Item 7A, p. 35].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "section": "Item 7A",
+          "query": "foreign currency risk",
+          "ticker": "AAPL"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "AAPL",
+          "query": "foreign exchange currency fluctuations",
+          "section": "Item 1A"
+        }
+      }
+    ],
+    "seconds": 16.0
+  },
+  {
+    "id": "docs_03",
+    "question": "What does Microsoft say about AI regulation or AI risks?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "Based on Microsoft\u2019s FY2026 Form 10-K, the company addresses AI risks, security, and regulation across several sections:\n\n---\n\n### 1. AI-Driven Cybersecurity Risks & Adversary Threats\n* **Adversaries Leveraging AI:** Threat actors are utilizing emerging technologies, including AI and machine learning, to increase the speed and scale of attacks. This includes generating and refining malicious content and code, automating reconnaissance and targeting, accelerating the detection and exploitation of vulnerabilities, and rapidly iterating on attack techniques [MSFT FY2026, Item 1A, p.21].\n* **Expanded Attack Surfaces:** Microsoft's increasing adoption of AI\u2014including models, algorithms, copilots, and autonomous or semi-autonomous agents within its internal systems and third-party systems\u2014creates new attack surfaces and exploitation methods for adversaries [MSFT FY2026, Item 1A, p.21].\n* **Third-Party Exposure:** Third parties utilized by Microsoft also face enhanced cybersecurity risks driven by AI [MSFT FY2026, Item 1A, p.21].\n\n---\n\n### 2. AI Regulation & Compliance Landscape\n* **Policy and Regulatory Lag:** Microsoft notes the risk that its internal security controls and business policies may fail to keep pace with emerging threats and an evolving regulatory landscape [MSFT FY2026, Item 1A, p.21].\n* **Global Legal & Regulatory Oversight:** Microsoft notes it is subject to rapidly evolving, jurisdiction-specific laws and regulations globally governing products, infrastructure, data protection, privacy, and online content, and tailors compliance programs to meet regional frameworks (such as the EU Digital Markets Act and EU Digital Services Act) [MSFT FY2026, Item 1, p.13].\n* **Responsible AI Commitment:** Microsoft states that it is committed to deploying digital technology and AI responsibly, maintaining that *\"AI should be as empowering as it is powerful, and we\u2019re committed to designing and deploying AI responsibly with safety and security from the outset\"* [MSFT FY2026, Item 1, p.4]. Microsoft also notes its extended strategic partnership with OpenAI includes a shared vision to advance AI responsibly [MSFT FY2026, Item 7, p.39].\n\n---\n\n### 3. Operational, Supply Chain, and Financial Risks from AI\n* **Cost and Margin Pressures:** Continued capital and operational investments in AI and cloud infrastructure increase Microsoft's operating costs and may depress operating margins [MSFT FY2026, Item 7, p.40, p.42].\n* **Datacenter & Supply Chain Dependencies:** Scaling infrastructure to meet surging demand for AI services depends heavily on permitted and buildable land, predictable energy, networking supplies, and specialized servers containing graphics processing units (GPUs). Disruptions or limited availability from the small number of qualified suppliers for these critical components could impair datacenter operations and growth [MSFT FY2026, Item 7, p.40].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "AI regulation artificial intelligence risks",
+          "ticker": "MSFT",
+          "section": "Item 1A"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"artificial intelligence\" OR \"AI\" risk regulation",
+          "section": "Item 1A",
+          "ticker": "MSFT"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "artificial intelligence regulation government legal compliance",
+          "ticker": "MSFT"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "k": 10,
+          "ticker": "MSFT",
+          "section": "Item 1A",
+          "query": "AI algorithms copilots risks copyright liability intellectual property"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "AI-based enhanced cybersecurity risk",
+          "ticker": "MSFT"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "k": 10,
+          "ticker": "MSFT",
+          "section": "Item 1A",
+          "query": "new technologies AI artificial intelligence"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "MSFT",
+          "query": "regulation regulatory laws",
+          "k": 10
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "k": 10,
+          "query": "\"AI\"",
+          "ticker": "MSFT"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "section": "Item 1A",
+          "ticker": "MSFT",
+          "query": "Item 1A Risk Factors"
+        }
+      }
+    ],
+    "seconds": 42.2
+  },
+  {
+    "id": "docs_04",
+    "question": "What drives Amazon's revenue growth according to its filing?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "According to Amazon\u2019s **FY2025 Annual Report (Form 10-K)**, revenue and operating profit growth fundamentally depend on the \"continued growth of demand for the products and services offered by us or our sellers,\" which is influenced by general economic, business, and geopolitical conditions worldwide [AMZN FY2025, Item 1A, p. 14].\n\nAmazon highlights several specific operational, technological, and strategic drivers of its revenue and sales growth:\n\n### 1. Customer and Seller Network Expansion\n* **Customer Acquisition and Retention:** The ability to attract new customers, retain existing customers, and satisfy customer demand by focusing on low prices, selection, convenience, and fast and free delivery [AMZN FY2025, Item 1, p. 4; Item 1A, p. 14].\n* **Seller Network Growth:** Expanding its seller base and offering programs that allow third-party sellers to grow and fulfill orders through Amazon, earning Amazon fixed fees, commissions, and per-unit fulfillment fees [AMZN FY2025, Item 1, p. 4; Item 1A, p. 14].\n\n### 2. Adoption of New Technologies and Services\n* **AWS & Enterprise Services:** Demand from developers, enterprises, government agencies, and academic institutions for Amazon Web Services (AWS) on-demand cloud services, including compute, storage, database, analytics, as well as artificial intelligence and machine learning technologies [AMZN FY2025, Item 1, p. 4].\n* **Technology Adoption Rates:** Changes in adoption rates of e-commerce, web services, electronic devices, satellite communications, and artificial intelligence/machine learning technologies globally [AMZN FY2025, Item 1A, p. 14].\n* **Advertising & Digital Services:** Growth in advertising services (sponsored ads, display, and video advertising) for sellers, vendors, and publishers, alongside subscription offerings like Amazon Prime [AMZN FY2025, Item 1, p. 4].\n\n### 3. Expansion and Infrastructure Execution\n* **Expansion into New Offerings and Geographies:** The success of expanding product lines, service categories, and geographic markets [AMZN FY2025, Item 1A, p. 14].\n* **Fulfillment and Infrastructure Investments:** Timely scaling and upgrades of fulfillment networks, systems, and technology infrastructure to fulfill customer orders efficiently and meet surges in demand [AMZN FY2025, Item 1A, p. 12, 14].\n\n### 4. Seasonality and Currency Fluctuations\n* **Holiday Seasonality:** Sales volume is historically concentrated in the fourth quarter ending December 31, where having adequate stock to satisfy customer demand is critical to revenue growth [AMZN FY2025, Item 1, p. 5; Item 1A, p. 12].\n* **Foreign Currency Exchange Rates:** Fluctuations in exchange rates significantly impact reported international sales (for instance, currency movements increased International segment net sales by $4.9 billion in 2025 compared to the prior year) [AMZN FY2025, Item 7A, p. 42].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "AMZN",
+          "section": "Item 7",
+          "query": "revenue growth drivers net sales increased"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "net sales increased",
+          "ticker": "AMZN"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "AMZN",
+          "query": "Results of Operations net sales"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "AMZN",
+          "query": "\"Item 7\""
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"Item 7.\" OR \"Overview\" OR \"Net Sales\"",
+          "ticker": "AMZN"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "AWS advertising \"Item 1\" segment",
+          "ticker": "AMZN"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "Amazon",
+          "section": "Item 7",
+          "ticker": "AMZN"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "AMZN",
+          "query": "\"revenue\" \"growth\" \"customer demand\""
+        }
+      }
+    ],
+    "seconds": 42.6
+  },
+  {
+    "id": "docs_05",
+    "question": "What does Google say about competition?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "In its fiscal year 2025 Form 10-K, Alphabet (Google) describes its competitive landscape as follows:\n\n### Broad and Formidable Competition\nGoogle states that its business is characterized by rapid change and disruptive technologies, and that it faces formidable competition across every aspect of its operations, including [GOOGL FY2025, Item 1, p.9]:\n* **Search and Information:** General-purpose search engines, as well as vertical search engines and e-commerce platforms (such as those focused on travel, jobs, and health) where users may navigate directly [GOOGL FY2025, Item 1, p.9].\n* **Advertising:** Online advertising platforms, streaming services, and traditional offline media (e.g., television, radio, billboards, and print) [GOOGL FY2025, Item 1, p.9].\n* **Artificial Intelligence:** AI model developers and providers of AI products and services [GOOGL FY2025, Item 1, p.9].\n* **Cloud & Enterprise:** Enterprise cloud service providers and workspace communication and connectivity tools [GOOGL FY2025, Item 1, p.9].\n* **Platforms, Media, and Hardware:** Digital content and application platforms, digital video services, social networks, and consumer hardware manufacturers [GOOGL FY2025, Item 1, p.9].\n\n### Competitor Profile and Advantages\nGoogle's competitors range from large, established companies to emerging start-ups [GOOGL FY2025, Item 1A, p.14]:\n* Established rivals may have longer operating histories and well-established relationships, allowing them to invest heavily in infrastructure, R&D, and talent, pursue strategic acquisitions, or initiate intellectual property and competition claims [GOOGL FY2025, Item 1A, p.14].\n* Competitors may also innovate and deliver products faster or more cost-effectively, or foresee market needs earlier [GOOGL FY2025, Item 1A, p.14].\n* Discrepancies in the enforcement of existing laws may allow lesser-known competitors to interpret laws aggressively without equal scrutiny, giving them a competitive advantage [GOOGL FY2025, Item 1A, p.14].\n\n### Segment-Specific Competitive Dynamics\n* **Advertising:** Success depends heavily on attracting and retaining users (for whom alternative services are \"literally one click away\"), advertisers, and content providers [GOOGL FY2025, Item 1, p.11].\n* **AI Technology:** AI technology is rapidly evolving and highly competitive; rivals may introduce superior, similar, or more cost-effective AI technologies, or hold patents that limit Google's offerings [GOOGL FY2025, Item 1A, p.14, 16].\n* **Google Cloud:** Competitors are rapidly deploying cloud services and capacity, and pricing and delivery models are competitive and constantly evolving [GOOGL FY2025, Item 1A, p.14].\n* **Hardware Devices:** Markets for smartphones, home devices, and wearables face rapid competitor advancements, high saturation in developed markets, short product life cycles, and price sensitivity [GOOGL FY2025, Item 1A, p.14].\n* **Other Bets:** Initiatives in areas such as transportation and life sciences compete against large, experienced, and well-funded competitors [GOOGL FY2025, Item 1A, p.14].\n\n### Business and Financial Risks\nGoogle notes that competitive pressures require continuous and significant capital investments in technical infrastructure (such as custom TPUs) and research and development [GOOGL FY2025, Item 1A, p.14]. Additionally, competition could lead to reduced usage of Google's products, deceleration in revenue growth, and downward pressure on operating margins [GOOGL FY2025, Item 1A, p.16].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "competition competitors competitive",
+          "ticker": "GOOGL"
+        }
+      }
+    ],
+    "seconds": 14.9
+  },
+  {
+    "id": "docs_06",
+    "question": "What is Tesla's biggest risk?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The filings I searched do not address this. Tesla is not among the companies covered in the available filings (which only include Apple, Microsoft, Amazon, Alphabet, and NVIDIA).",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "Tesla biggest risk"
+        }
+      }
+    ],
+    "seconds": 6.5
+  },
+  {
+    "id": "docs_07",
+    "question": "Why did Nvidia's revenue grow?",
+    "expected_route": "docs",
+    "expected_answer": "",
+    "expected_source": "",
+    "answer": "The filings I searched do not address this directly, as Item 7 (Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations), which typically provides management's explanation for year-over-year revenue changes, is not available in the indexed filing for NVIDIA's fiscal year 2026 Form 10-K.\n\nHowever, the indexed business and risk sections of NVIDIA's fiscal year 2026 filing mention several drivers of demand across its platforms:\n\n* **Expansion of AI and HPC Workloads:** NVIDIA notes that its Data Center platform has been \"[f]ueled by an expansion in AI and HPC workloads,\" with data centers becoming the new unit of computing [NVDA FY2026, Item 1, p.5]. \n* **Cloud and Enterprise AI Adoption:** Major cloud service providers, AI model makers, and enterprises across diverse industries use NVIDIA's computing platforms and infrastructure to build and run generative and agentic AI applications and accelerate compute-intensive workloads [NVDA FY2026, Item 1, p.4, 5].\n* **Customer Concentration:** In fiscal year 2026, sales to two direct customers represented 22% and 14% of total revenue, respectively, with both primarily attributable to the Compute & Networking segment [NVDA FY2026, Item 1A, p.25].",
+    "tool_calls": [
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "revenue growth drivers increase Data Center",
+          "ticker": "NVDA",
+          "section": "Item 7"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "revenue increased",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "NVDA",
+          "query": "Management Discussion and Analysis of Financial Condition and Results of Operations"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"Item 7. Management's Discussion and Analysis\"",
+          "ticker": "NVDA",
+          "fiscal_year": 2026
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "Item 7",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "Data Center revenue growth Compute Networking",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "NVDA",
+          "query": "\"total revenue\" OR \"revenue was\" OR \"Data Center revenue\""
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "Item 7. Management's Discussion and Analysis of Financial Condition"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"Compute & Networking\" revenue Blackwell Hopper",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "section": "Item 7",
+          "query": "the",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "NVDA",
+          "query": "revenue"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "NVDA",
+          "query": "\"operating income\" OR \"gross profit\" OR \"net income\""
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "ticker": "NVDA",
+          "query": "revenue",
+          "fiscal_year": 2025
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "growth",
+          "ticker": "NVDA"
+        }
+      },
+      {
+        "name": "search_filings",
+        "args": {
+          "query": "\"driven by\" OR \"primarily due to\" OR \"demand for\"",
+          "ticker": "NVDA"
+        }
+      }
+    ],
+    "seconds": 63.4
+  }
+]

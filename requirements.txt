@@ -7,3 +7,4 @@ fastmcp
 sqlglot 
 google-adk
 python-dotenv
+transformers
